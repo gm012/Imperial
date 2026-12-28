@@ -10,7 +10,7 @@ function scrollUI(){bar.classList.toggle('solid',scrollY>25);$('#up').classList.
 window.addEventListener('scroll',scrollUI,{passive:true});scrollUI()
 $('#up').onclick=()=>document.body.focus({preventScroll:true})
 const seeking=location.pathname.endsWith('/candidates.html')||new URLSearchParams(location.search).has('candidate')
-if(seeking)document.querySelectorAll('a[href^="contact.html?role="]').forEach(a=>a.href+='&candidate')
+if(seeking)document.querySelectorAll('a[href^="contact.html"]').forEach(a=>{const url=new URL(a.href);if(!url.searchParams.has('candidate'))a.href+=url.search?'&candidate':'?candidate'})
 const market=$('#region'), field=$('#field')
 if(market){
  const us=field.innerHTML,uk='<option value="uk-new-homes-recruitment.html">New homes sales</option>'
@@ -26,7 +26,7 @@ if(form){
  if(params.has('role'))field.message.value='I’d like to discuss '+params.get('role').slice(0,90)+'. '
  let connected=false
  if(params.has('candidate')){field.intent.value='Candidate';update()}
- if(location.protocol!=='file:')fetch('api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.ready===true){connected=true;$('#note').textContent='We use these details to respond to your enquiry. Please send any CV separately by email.';form.querySelector('button').textContent='Send enquiry'}}).catch(()=>{})
+ if(location.protocol!=='file:' && location.hostname!=='gm012.github.io')fetch('api/status',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d?.ready===true){connected=true;$('#note').textContent='We use these details to respond to your enquiry. Please send any CV separately by email.';form.querySelector('button').textContent='Send enquiry'}}).catch(()=>{})
  form.onsubmit=async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(form)),status=$('#status')
  if(!data.message.trim()||!data.person.trim()){status.textContent='Please include your name and a short message.';return}
  if(!connected){location.href='mailto:info@imperial-search.com?subject='+encodeURIComponent(data.intent+' enquiry')+'&body='+encodeURIComponent(data.message+'\n\n'+data.person+'\n'+data.email);status.textContent='Send the draft in your email app. If it didn’t open, email info@imperial-search.com directly.';return}
