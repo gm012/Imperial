@@ -73,3 +73,52 @@ summary:after{transition:transform .4s}details[open]>summary:after{transform:rot
 .contactpic{object-position:50% 4%;aspect-ratio:1.38}.articlepic{aspect-ratio:1.83;object-position:50% 32%}@media(max-width:760px){.articlepic{aspect-ratio:1.4}}
 
 #models .textlink{margin-top:24px}#models summary{line-height:1.2}.home .find .explore{font-size:15px;gap:14px;padding-inline:20px}.home .actions{flex-wrap:wrap}
+
+/* Residential recruitment — homepage */
+.home .results{padding-top:clamp(68px,7vw,115px)}
+.blueprint{display:grid;grid-template-columns:46% 54%;align-items:center}
+.blueprint h2{font-size:clamp(32px,3.55vw,64px);margin:22px 0 16px;letter-spacing:-.035em}
+.blueprint h2 span{display:block;color:var(--b);font-size:clamp(108px,11.7vw,205px);line-height:.94;letter-spacing:-.065em;margin-left:-.035em;margin-bottom:10px}
+.blueprint p{margin:0;max-width:42ch}
+.elevation{width:100%;display:block}
+.results ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(30px,4vw,66px) 0 0;padding:clamp(26px,3vw,50px) 0;border-block:1px solid var(--l)}
+.results li{line-height:1.4;font-size:clamp(16px,1.25vw,20px);padding-inline:clamp(18px,3vw,54px);border-left:1px solid var(--l)}
+.results li:first-child{padding-left:0;border:0}.results li:last-child{padding-right:0}
+.results strong{font:400 clamp(38px,4.1vw,72px)/1 Cal,sans-serif;letter-spacing:-.04em;display:block;margin-bottom:12px}
+.home .gallery{padding-block:clamp(58px,6vw,100px) clamp(68px,8vw,130px)}
+#markets{background:var(--n);color:white}
+.desks-layout{display:grid;grid-template-columns:1fr 1fr;gap:8%;padding-block:clamp(60px,7vw,112px);align-items:stretch}
+#desks{position:relative;overflow:hidden;border-radius:300px 300px 26px 26px;isolation:isolate}
+#desks .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none}
+.flight{position:absolute;bottom:0;left:0;width:100%;padding:21% 8% 7%;background:linear-gradient(transparent,#121c30e8 74%,#121c30);font:400 clamp(21px,2vw,38px) Cal,sans-serif}
+.flight svg{width:100%}.flight span{float:right}
+#markets .tag,#markets h2 i{color:white}#markets .tag:before,#markets h2 i{opacity:.7}
+#markets h2{margin:20px 0 32px}
+.office+.office{margin-top:32px}
+.office h3{font-size:28px;display:flex;align-items:center;gap:12px}
+.office small{font:500 12px R;letter-spacing:.12em;padding:3px 9px;border:1px solid #ffffff70;border-radius:20px}
+.office p{font-size:17px;color:#f3f4f5;line-height:1.5;margin:10px 0}
+.office .row{color:white;font-size:20px;padding:14px 0;border-color:#ffffff40;gap:8px}
+.office .row svg{color:white}
+.office .row:hover,.office .row:focus-visible{background:#ffffff12;padding-inline:10px}
+.home #why{background:var(--g)}
+.home #models{counter-reset:faq}.home #models summary{counter-increment:faq;align-items:baseline;gap:16px}
+.home #models summary:before{content:counter(faq,decimal-leading-zero);font:500 13px R;color:var(--b);letter-spacing:.08em}
+.home #models summary:after{margin-left:auto}
+.home #models details[open] summary{color:var(--b)}
+.home #models details p{margin-left:33px}
+.home .pad{padding-top:0}
+.home .pad .row{padding-block:clamp(22px,2.6vw,40px)}
+.home .pad .row span{max-width:35ch}
+.home .pad .row svg{background:var(--g);border-radius:50%;padding:12px;width:46px;height:46px}
+.home .pad .row:hover svg{background:var(--b);color:white}
+@media(max-width:920px){
+.blueprint{grid-template-columns:1fr 1fr}.results ul{grid-template-columns:1fr 1fr;row-gap:32px}.results li:nth-child(odd){border:0;padding-left:0}.desks-layout{gap:5%}}
+@media(max-width:740px){
+.blueprint,.desks-layout{grid-template-columns:1fr;gap:22px}
+.elevation{max-width:500px;margin:auto}.desk-layout{display:block}
+#desks{aspect-ratio:1.15;border-radius:140px 140px 20px 20px}
+.desks-layout{gap:36px}.results strong{font-size:clamp(30px,8vw,42px)}
+.results li{font-size:15px;padding:0 12px}.results li:nth-child(even){padding-right:0}
+.home #models summary{gap:10px}.home #models details p{margin-left:0}
+.home .pad .row{gap:12px}.home .pad .row svg{width:36px;height:36px;padding:9px}}

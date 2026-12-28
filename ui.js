@@ -94,3 +94,17 @@ document.querySelectorAll('details').forEach(el=>el.addEventListener('toggle',()
  if(el.open&&!reduced.matches)el.querySelector('p')?.animate([{opacity:.25,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:320})
 }))
 
+
+const house=document.querySelector('.elevation')
+if(house && 'IntersectionObserver' in window){
+ const reveal=new IntersectionObserver(entries=>{
+  if(!entries[0].isIntersecting)return
+  reveal.disconnect()
+  if(reduced.matches)return
+  house.querySelectorAll('.drawing path').forEach((stroke,i)=>{
+    const n=stroke.getTotalLength()
+    if(n)stroke.animate([{strokeDasharray:n+'px',strokeDashoffset:n},{strokeDasharray:n+'px',strokeDashoffset:0}],{duration:1200,delay:i*16,fill:'backwards',easing:'ease-out'})
+  })
+ },{threshold:.23})
+ reveal.observe(house)
+}
