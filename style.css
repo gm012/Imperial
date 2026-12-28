@@ -122,3 +122,28 @@ summary:after{transition:transform .4s}details[open]>summary:after{transform:rot
 .results li{font-size:15px;padding:0 12px}.results li:nth-child(even){padding-right:0}
 .home #models summary{gap:10px}.home #models details p{margin-left:0}
 .home .pad .row{gap:12px}.home .pad .row svg{width:36px;height:36px;padding:9px}}
+
+/* Keep one full mark height clear at each edge, including the open menu. */
+#bar{--mark:clamp(82px,6.5vw,102px)}
+.mast{height:auto;min-height:calc(var(--mark)*1.38)}
+.mast .brand img,.footgrid .brand img{width:var(--mark,94px);height:auto}
+.mast .brand{flex:none;margin-right:calc(var(--mark)*.46)}
+html{scroll-padding-top:150px}
+.footgrid .brand{justify-self:start;align-self:start}
+.footgrid{gap:46px}
+.cv-mail{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--b);text-underline-offset:4px}
+@media(max-width:1050px){.footgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:990px) and (min-width:901px){.mast nav{gap:12px}.mast .glass{gap:14px;padding-left:17px}.mast .pill{padding-inline:17px}}
+@media(max-width:900px){#bar{--mark:74px}.open nav{top:100%;max-height:calc(100dvh - 104px)}html{scroll-padding-top:112px}}
+@media(max-width:760px){
+ #bar{--mark:70px}.mast{width:calc(100% - max(66px,13%));gap:8px}
+ .mast .brand{margin-right:25px}.mast .pill{min-height:44px}
+ .footgrid{grid-template-columns:1fr;padding:42px 0;gap:16px}
+ .footgrid .brand{margin:0 0 21px;--mark:80px}
+ .footgrid .brand,.mast .brand{min-height:0}
+ footer .wrap{width:min(87%,calc(100% - 78px))}
+}
+@media(max-width:400px){
+ #bar{--mark:64px}.mast{width:calc(100% - 60px);gap:6px}
+ .mast .brand{margin-right:24px}.mast .pill{padding:0 10px;white-space:nowrap}
+}
