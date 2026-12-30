@@ -147,3 +147,7 @@ html{scroll-padding-top:150px}
  #bar{--mark:64px}.mast{width:calc(100% - 60px);gap:6px}
  .mast .brand{margin-right:24px}.mast .pill{padding:0 10px;white-space:nowrap}
 }
+
+.home #models summary:before{white-space:nowrap;flex:0 0 2.5ch;font-variant-numeric:tabular-nums;overflow-wrap:normal;word-break:normal}
+.home #models summary:after{flex:none}
+#sales-guide{scroll-margin-top:7rem}#sales-guide h2{margin-top:1rem}#sales-guide h3{font-size:1.5em;margin-top:1.5em}
